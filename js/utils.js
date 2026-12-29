@@ -124,6 +124,15 @@ export function slugify(text) {
     .replace(/^-+|-+$/g, '');
 }
 
+/** Lowercase, accent-folded text used for search matching. */
+export function normalizeText(value) {
+  return String(value ?? '')
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+}
+
 export function clamp(value, min, max) {
   return Math.min(Math.max(value, min), max);
 }

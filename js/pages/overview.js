@@ -12,6 +12,7 @@ import {
 } from '../utils.js';
 import { createRevenueCard } from './overview/revenue-card.js';
 import { createTrafficCard } from './overview/traffic-card.js';
+import { createTransactionsCard } from './overview/transactions-card.js';
 
 const METRIC_FORMATTERS = {
   currency: (value) => formatCurrency(value),
@@ -80,7 +81,14 @@ export function renderOverview({ root }) {
 
   const revenue = createRevenueCard();
   const traffic = createTrafficCard();
-  const grid = h('div', { class: 'overview-grid' }, revenue.element, traffic.element);
+  const transactionsCard = createTransactionsCard();
+  const grid = h(
+    'div',
+    { class: 'overview-grid' },
+    revenue.element,
+    traffic.element,
+    transactionsCard.element,
+  );
 
   root.append(
     createPageIntro({
@@ -94,5 +102,6 @@ export function renderOverview({ root }) {
 
   return () => {
     revenue.destroy();
+    transactionsCard.destroy();
   };
 }
