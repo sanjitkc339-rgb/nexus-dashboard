@@ -1,0 +1,35 @@
+# Dependencies and tooling
+node_modules/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.iml
+
+# Logs and caches
+*.log
+npm-debug.log*
+.npm/
+.cache/
+.tmp/
+temp/
+
+# Environment and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build output
+dist/
+build/
+coverage/
+
+# Local test artifacts
+test-results/
+playwright-report/
+*.local
