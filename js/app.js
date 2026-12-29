@@ -1,4 +1,21 @@
+import { createIcon } from './icons.js';
 import { initNavigation, registerPage } from './navigation.js';
+import { initTheme, THEME_EVENT, toggleTheme } from './theme.js';
+
+function initHeaderThemeToggle() {
+  const button = document.getElementById('theme-toggle');
+  if (!button) return;
+
+  const sync = () => {
+    const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    button.replaceChildren(createIcon(nextTheme === 'light' ? 'sun' : 'moon', 'icon'));
+    button.setAttribute('aria-label', `Switch to ${nextTheme} theme`);
+  };
+
+  button.addEventListener('click', toggleTheme);
+  document.addEventListener(THEME_EVENT, sync);
+  sync();
+}
 
 function renderNotFound({ root }) {
   const card = document.createElement('section');
@@ -24,5 +41,7 @@ function renderNotFound({ root }) {
   root.append(card);
 }
 
+initTheme();
+initHeaderThemeToggle();
 registerPage('not-found', renderNotFound);
 initNavigation();

@@ -18,6 +18,28 @@
       type="font/woff2"
       crossorigin
     />
+    <script>
+      // Apply saved appearance before first paint so the page never flashes the wrong theme.
+      (function () {
+        try {
+          var root = document.documentElement;
+          var read = function (key, fallback) {
+            try {
+              var raw = localStorage.getItem('nexus.v1.' + key);
+              return raw === null ? fallback : JSON.parse(raw);
+            } catch (error) {
+              return fallback;
+            }
+          };
+          var theme = read('theme', 'system');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          root.dataset.theme = theme === 'light' || theme === 'dark' ? theme : prefersDark ? 'dark' : 'light';
+          if (read('sidebar-collapsed', false) === true) root.dataset.sidebar = 'collapsed';
+        } catch (error) {
+          /* Storage can be unavailable in hardened browsers; defaults still render. */
+        }
+      })();
+    </script>
     <link rel="stylesheet" href="css/variables.css" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/layout.css" />
@@ -348,7 +370,11 @@
               <h1 class="topbar__heading" id="page-title">Overview</h1>
             </div>
           </div>
-          <div class="topbar__actions" id="topbar-actions"></div>
+          <div class="topbar__actions" id="topbar-actions">
+            <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to light theme">
+              <svg class="icon" aria-hidden="true"><use href="#icon-sun"></use></svg>
+            </button>
+          </div>
         </header>
 
         <main class="page" id="main-content" tabindex="-1">
