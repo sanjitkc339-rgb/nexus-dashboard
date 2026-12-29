@@ -1,5 +1,5 @@
 import { createIcon } from './icons.js';
-import { clamp, getInitials, h } from './utils.js';
+import { clamp, formatSignedPercent, getInitials, h } from './utils.js';
 
 const STATUS_TONES = {
   Paid: 'success',
@@ -21,6 +21,22 @@ export function createAvatar({ initials, name, tone = 'violet', size = 'md' }) {
     'span',
     { class: 'avatar', dataset: { tone, size }, 'aria-hidden': 'true' },
     initials || getInitials(name),
+  );
+}
+
+/** Trend pill: a signed percentage where positive is good unless `invert` is set. */
+export function createDeltaPill(change, { precision = 1, invert = false, label } = {}) {
+  const value = Number(change) || 0;
+  const direction = value > 0 ? 'up' : value < 0 ? 'down' : 'flat';
+  const favorable = invert ? value < 0 : value > 0;
+  const tone = direction === 'flat' ? 'flat' : favorable ? 'up' : 'down';
+  return h(
+    'span',
+    { class: `delta delta--${tone}`, title: label },
+    direction === 'flat'
+      ? null
+      : createIcon(direction === 'up' ? 'arrow-up-right' : 'arrow-down-right', 'icon'),
+    formatSignedPercent(value, precision),
   );
 }
 

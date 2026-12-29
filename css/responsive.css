@@ -165,8 +165,31 @@
   }
 }
 
+@media (max-width: 1180px) {
+  .overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .revenue-card__chart {
+    height: 250px;
+  }
+}
+
 @media (max-width: 600px) {
   .metric-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 479px) {
+  .revenue-card__chart {
+    height: 224px;
+  }
+
+  .segmented__btn {
+    min-width: 40px;
+    padding: 0 8px;
   }
 }

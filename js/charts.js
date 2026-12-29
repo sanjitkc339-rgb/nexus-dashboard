@@ -203,6 +203,7 @@ export function createAreaChart(container, config) {
     activeIndex: -1,
     geometry: null,
     frame: null,
+    hasDrawn: false,
     svg: null,
     dotPrimary: null,
     dotCompare: null,
@@ -471,6 +472,7 @@ export function createAreaChart(container, config) {
       });
       drawLineIn(lineEl);
     }
+    state.hasDrawn = true;
   }
 
   const handlePointerMove = (event) => {
@@ -524,12 +526,12 @@ export function createAreaChart(container, config) {
       const width = container.clientWidth;
       const height = container.clientHeight;
       if (Math.abs(width - state.width) < 1 && Math.abs(height - state.height) < 1) return;
-      draw({ animate: false });
+      draw({ animate: !state.hasDrawn });
     });
   });
   observer.observe(container);
 
-  draw({ animate: true });
+  draw({ animate: !state.hasDrawn });
 
   return {
     update(nextConfig) {
@@ -560,6 +562,7 @@ export function createBarChart(container, config) {
     geometry: null,
     bars: [],
     frame: null,
+    hasDrawn: false,
   };
 
   container.classList.add('chart', 'bar-chart');
@@ -731,6 +734,7 @@ export function createBarChart(container, config) {
         });
       });
     }
+    state.hasDrawn = true;
   }
 
   const handlePointerMove = (event) => {
@@ -772,12 +776,12 @@ export function createBarChart(container, config) {
       const width = container.clientWidth;
       const height = container.clientHeight;
       if (Math.abs(width - state.width) < 1 && Math.abs(height - state.height) < 1) return;
-      draw({ animate: false });
+      draw({ animate: !state.hasDrawn });
     });
   });
   observer.observe(container);
 
-  draw({ animate: true });
+  draw({ animate: !state.hasDrawn });
 
   return {
     update(data) {

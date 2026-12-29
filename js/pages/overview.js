@@ -1,34 +1,22 @@
 import { createSparkline } from '../charts.js';
 import { overviewMetrics } from '../data.js';
 import { createIcon } from '../icons.js';
-import { createPageIntro } from '../ui.js';
+import { createDeltaPill, createPageIntro } from '../ui.js';
 import {
   downloadCSV,
   formatCurrency,
   formatNumber,
   formatPercent,
-  formatSignedPercent,
   h,
   showToast,
 } from '../utils.js';
+import { createRevenueCard } from './overview/revenue-card.js';
 
 const METRIC_FORMATTERS = {
   currency: (value) => formatCurrency(value),
   number: (value) => formatNumber(value),
   percent: (value) => formatPercent(value, 2),
 };
-
-function createDeltaPill(change) {
-  const direction = change > 0 ? 'up' : change < 0 ? 'down' : 'flat';
-  return h(
-    'span',
-    { class: `delta delta--${direction}` },
-    direction === 'flat'
-      ? null
-      : createIcon(direction === 'up' ? 'arrow-up-right' : 'arrow-down-right', 'icon'),
-    formatSignedPercent(change),
-  );
-}
 
 function createMetricCard(metric) {
   const formatValue = METRIC_FORMATTERS[metric.format] ?? formatNumber;
@@ -89,6 +77,9 @@ export function renderOverview({ root }) {
     ...overviewMetrics.map(createMetricCard),
   );
 
+  const revenue = createRevenueCard();
+  const grid = h('div', { class: 'overview-grid' }, revenue.element);
+
   root.append(
     createPageIntro({
       description:
@@ -96,5 +87,10 @@ export function renderOverview({ root }) {
       actions: [exportButton],
     }),
     metrics,
+    grid,
   );
+
+  return () => {
+    revenue.destroy();
+  };
 }
