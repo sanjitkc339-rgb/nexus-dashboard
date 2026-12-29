@@ -15,6 +15,9 @@ const DAY_MS = 86_400_000;
 
 export const DATA_AS_OF = new Date(Date.UTC(2026, 11, 29));
 
+/** Local clock used for "x min ago" labels, since activity timestamps are local. */
+export const SNAPSHOT_TIME = new Date(2026, 11, 29, 11, 0, 0);
+
 export const WORKSPACE = {
   name: 'Northstar Labs',
   initials: 'NL',

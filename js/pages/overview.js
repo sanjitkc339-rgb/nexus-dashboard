@@ -10,6 +10,9 @@ import {
   h,
   showToast,
 } from '../utils.js';
+import { createActivityCard } from './overview/activity-card.js';
+import { createCustomersCard } from './overview/customers-card.js';
+import { createProjectsCard } from './overview/projects-card.js';
 import { createRevenueCard } from './overview/revenue-card.js';
 import { createTrafficCard } from './overview/traffic-card.js';
 import { createTransactionsCard } from './overview/transactions-card.js';
@@ -82,12 +85,19 @@ export function renderOverview({ root }) {
   const revenue = createRevenueCard();
   const traffic = createTrafficCard();
   const transactionsCard = createTransactionsCard();
+  const projectsCard = createProjectsCard();
+  const activityCard = createActivityCard();
+  const customersCard = createCustomersCard();
+
   const grid = h(
     'div',
     { class: 'overview-grid' },
     revenue.element,
     traffic.element,
     transactionsCard.element,
+    projectsCard.element,
+    activityCard.element,
+    customersCard.element,
   );
 
   root.append(

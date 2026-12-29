@@ -92,6 +92,22 @@ export function formatDateTime(value) {
   return `${dateFormatters.short.format(date)} · ${dateFormatters.time.format(date)}`;
 }
 
+/** "just now", "12 min ago", "3 hours ago", "2 days ago", then a short date. */
+export function formatRelativeTime(value, reference = new Date()) {
+  const date = parseDate(value);
+  const ref = parseDate(reference);
+  const diffSeconds = Math.round((ref.getTime() - date.getTime()) / 1000);
+  if (diffSeconds < 0) return formatDate(date, 'short');
+  if (diffSeconds < 60) return 'just now';
+  const minutes = Math.round(diffSeconds / 60);
+  if (minutes < 60) return `${minutes} min ago`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return `${hours} ${hours === 1 ? 'hour' : 'hours'} ago`;
+  const days = Math.round(hours / 24);
+  if (days < 14) return `${days} ${days === 1 ? 'day' : 'days'} ago`;
+  return formatDate(date, 'short');
+}
+
 export function formatDuration(totalSeconds) {
   const seconds = Math.max(0, Math.round(totalSeconds));
   if (seconds < 60) return `${seconds}s`;
