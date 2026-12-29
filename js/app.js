@@ -1,5 +1,6 @@
 import { createIcon } from './icons.js';
 import { initNavigation, registerPage } from './navigation.js';
+import { renderOverview } from './pages/overview.js';
 import { initTheme, THEME_EVENT, toggleTheme } from './theme.js';
 
 function initHeaderThemeToggle() {
@@ -43,5 +44,6 @@ function renderNotFound({ root }) {
 
 initTheme();
 initHeaderThemeToggle();
+registerPage('overview', renderOverview);
 registerPage('not-found', renderNotFound);
 initNavigation();
