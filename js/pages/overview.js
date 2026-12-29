@@ -11,6 +11,7 @@ import {
   showToast,
 } from '../utils.js';
 import { createRevenueCard } from './overview/revenue-card.js';
+import { createTrafficCard } from './overview/traffic-card.js';
 
 const METRIC_FORMATTERS = {
   currency: (value) => formatCurrency(value),
@@ -78,7 +79,8 @@ export function renderOverview({ root }) {
   );
 
   const revenue = createRevenueCard();
-  const grid = h('div', { class: 'overview-grid' }, revenue.element);
+  const traffic = createTrafficCard();
+  const grid = h('div', { class: 'overview-grid' }, revenue.element, traffic.element);
 
   root.append(
     createPageIntro({

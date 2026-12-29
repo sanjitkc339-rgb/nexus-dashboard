@@ -916,7 +916,7 @@ export function createDonutChart(container, config) {
               },
               onfocus: () => setActive(item.id),
               onblur: () => setActive(null),
-              onclick: () => setActive(item.id),
+              onclick: () => setActive(state.activeId === item.id ? null : item.id),
             },
             h('span', { class: 'donut-legend__dot', 'aria-hidden': 'true' }),
             h(
