@@ -1,0 +1,156 @@
+/* ==========================================================================
+   Nexus Dashboard — Responsive behaviour
+   Desktop: collapsible rail. Below 1024px: off-canvas navigation drawer.
+   ========================================================================== */
+
+/* ---- Collapsed sidebar rail (desktop only) ---- */
+@media (min-width: 1024px) {
+  [data-sidebar="collapsed"] .sidebar {
+    flex-basis: var(--sidebar-width-collapsed);
+    width: var(--sidebar-width-collapsed);
+  }
+
+  [data-sidebar="collapsed"] .sidebar__brand {
+    justify-content: center;
+    padding: 0;
+  }
+
+  [data-sidebar="collapsed"] .brand {
+    gap: 0;
+  }
+
+  [data-sidebar="collapsed"] .brand__text {
+    display: none;
+  }
+
+  [data-sidebar="collapsed"] .sidebar__nav {
+    padding-inline: 14px;
+  }
+
+  [data-sidebar="collapsed"] .sidebar__label {
+    height: 1px;
+    margin: 16px 8px 12px;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--border);
+    color: transparent;
+    font-size: 0;
+  }
+
+  [data-sidebar="collapsed"] .nav-link {
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+  }
+
+  [data-sidebar="collapsed"] .nav-link__text {
+    display: none;
+  }
+
+  [data-sidebar="collapsed"] .sidebar__footer {
+    padding: 12px 14px;
+  }
+
+  [data-sidebar="collapsed"] .workspace-card {
+    justify-content: center;
+    gap: 0;
+    padding: 5px;
+  }
+
+  [data-sidebar="collapsed"] .workspace-card__meta {
+    display: none;
+  }
+}
+
+/* ---- Tablet and below: navigation drawer ---- */
+@media (max-width: 1023px) {
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: var(--z-sidebar);
+    width: min(296px, 86vw);
+    height: 100vh;
+    height: 100dvh;
+    visibility: hidden;
+    box-shadow: var(--shadow-lg);
+    transform: translateX(-104%);
+    transition: transform var(--duration-base) var(--ease-out),
+      visibility 0s linear var(--duration-base), background-color var(--duration-base) ease;
+  }
+
+  .app-shell.is-drawer-open .sidebar {
+    visibility: visible;
+    transform: translateX(0);
+    transition: transform var(--duration-base) var(--ease-out), visibility 0s,
+      background-color var(--duration-base) ease;
+  }
+
+  .sidebar .sidebar__close {
+    display: inline-grid;
+  }
+
+  .sidebar-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-backdrop);
+    display: block;
+    background-color: var(--scrim);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-base) ease;
+  }
+
+  .app-shell.is-drawer-open .sidebar-scrim {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .topbar__menu .icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* ---- Small tablets ---- */
+@media (max-width: 767px) {
+  :root {
+    --header-height: 64px;
+  }
+
+  .topbar {
+    gap: var(--space-3);
+  }
+
+  .topbar__heading {
+    font-size: 1.1875rem;
+  }
+
+  .app-footer {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .toast-region {
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    align-items: stretch;
+    max-width: none;
+  }
+}
+
+/* ---- Phones ---- */
+@media (max-width: 559px) {
+  .breadcrumbs {
+    display: none;
+  }
+
+  .topbar__start {
+    gap: 6px;
+  }
+
+  .topbar__heading {
+    font-size: 1.125rem;
+  }
+}

@@ -84,8 +84,8 @@
   --transition-shadow: box-shadow var(--duration-base) var(--ease-out);
 
   /* Stacking */
-  --z-sidebar: 50;
   --z-backdrop: 55;
+  --z-sidebar: 60;
   --z-header: 40;
   --z-popover: 70;
   --z-dialog: 80;

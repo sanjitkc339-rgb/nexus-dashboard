@@ -20,28 +20,352 @@
     />
     <link rel="stylesheet" href="css/variables.css" />
     <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <script type="module" src="js/app.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <div id="app">
-      <main id="main-content" class="boot-screen" tabindex="-1">
-        <div class="boot-screen__inner">
-          <img
-            class="boot-screen__logo"
-            src="assets/icons/logo.svg"
-            width="48"
-            height="48"
-            alt=""
-          />
-          <h1 class="boot-screen__title">Nexus Dashboard</h1>
-          <p class="boot-screen__text">
-            Loading your analytics workspace. If this message stays on screen, make sure
-            JavaScript is enabled and the site is served over HTTP.
-          </p>
+    <!-- SVG icon sprite. Components reference these with <use href="#icon-name">. -->
+    <svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="icon-logo" viewBox="0 0 32 32">
+          <linearGradient id="logo-gradient" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#8f82ff" />
+            <stop offset="1" stop-color="#5646e6" />
+          </linearGradient>
+          <rect width="32" height="32" rx="9" fill="url(#logo-gradient)" />
+          <path d="M10.5 21.5V10.5l11 11v-11" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="10.5" cy="10.5" r="2.4" fill="#fff" />
+          <circle cx="21.5" cy="21.5" r="2.4" fill="#fff" />
+          <circle cx="10.5" cy="21.5" r="2" fill="#fff" />
+          <circle cx="21.5" cy="10.5" r="2" fill="#fff" />
+        </symbol>
+        <symbol id="icon-overview" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="9" rx="1.6" />
+          <rect x="14" y="3" width="7" height="5" rx="1.6" />
+          <rect x="14" y="12" width="7" height="9" rx="1.6" />
+          <rect x="3" y="16" width="7" height="5" rx="1.6" />
+        </symbol>
+        <symbol id="icon-analytics" viewBox="0 0 24 24">
+          <path d="M3 3v18h18" />
+          <path d="m7 15 4-4 3 3 5-6" />
+        </symbol>
+        <symbol id="icon-customers" viewBox="0 0 24 24">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </symbol>
+        <symbol id="icon-reports" viewBox="0 0 24 24">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <path d="M14 2v6h6" />
+          <path d="M16 13H8" />
+          <path d="M16 17H8" />
+          <path d="M10 9H8" />
+        </symbol>
+        <symbol id="icon-projects" viewBox="0 0 24 24">
+          <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+        </symbol>
+        <symbol id="icon-settings" viewBox="0 0 24 24">
+          <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+          <circle cx="12" cy="12" r="3" />
+        </symbol>
+        <symbol id="icon-panel-left" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="2.5" />
+          <path d="M9 3v18" />
+        </symbol>
+        <symbol id="icon-menu" viewBox="0 0 24 24">
+          <path d="M4 6h16" />
+          <path d="M4 12h16" />
+          <path d="M4 18h16" />
+        </symbol>
+        <symbol id="icon-close" viewBox="0 0 24 24">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </symbol>
+        <symbol id="icon-search" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </symbol>
+        <symbol id="icon-sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" />
+          <path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" />
+          <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+        </symbol>
+        <symbol id="icon-moon" viewBox="0 0 24 24">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+        </symbol>
+        <symbol id="icon-bell" viewBox="0 0 24 24">
+          <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+          <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+        </symbol>
+        <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+          <path d="m6 9 6 6 6-6" />
+        </symbol>
+        <symbol id="icon-chevron-right" viewBox="0 0 24 24">
+          <path d="m9 18 6-6-6-6" />
+        </symbol>
+        <symbol id="icon-chevron-left" viewBox="0 0 24 24">
+          <path d="m15 18-6-6 6-6" />
+        </symbol>
+        <symbol id="icon-sort" viewBox="0 0 24 24">
+          <path d="m7 15 5 5 5-5" />
+          <path d="m7 9 5-5 5 5" />
+        </symbol>
+        <symbol id="icon-arrow-up-right" viewBox="0 0 24 24">
+          <path d="M7 17 17 7" />
+          <path d="M7 7h10v10" />
+        </symbol>
+        <symbol id="icon-arrow-down-right" viewBox="0 0 24 24">
+          <path d="m7 7 10 10" />
+          <path d="M17 7v10H7" />
+        </symbol>
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </symbol>
+        <symbol id="icon-arrow-left" viewBox="0 0 24 24">
+          <path d="M19 12H5" />
+          <path d="m12 19-7-7 7-7" />
+        </symbol>
+        <symbol id="icon-wallet" viewBox="0 0 24 24">
+          <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+          <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+        </symbol>
+        <symbol id="icon-target" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="5" />
+          <circle cx="12" cy="12" r="1" />
+        </symbol>
+        <symbol id="icon-orders" viewBox="0 0 24 24">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+          <path d="M3 6h18" />
+          <path d="M16 10a4 4 0 0 1-8 0" />
+        </symbol>
+        <symbol id="icon-activity" viewBox="0 0 24 24">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+        </symbol>
+        <symbol id="icon-card" viewBox="0 0 24 24">
+          <rect x="2" y="5" width="20" height="14" rx="2.5" />
+          <path d="M2 10h20" />
+        </symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <path d="m7 10 5 5 5-5" />
+          <path d="M12 15V3" />
+        </symbol>
+        <symbol id="icon-reset" viewBox="0 0 24 24">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+          <path d="M3 3v5h5" />
+        </symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24">
+          <path d="M20 6 9 17l-5-5" />
+        </symbol>
+        <symbol id="icon-check-circle" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="m8.5 12.5 2.5 2.5 4.5-5" />
+        </symbol>
+        <symbol id="icon-alert" viewBox="0 0 24 24">
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
+          <path d="M12 9v4" />
+          <path d="M12 17h.01" />
+        </symbol>
+        <symbol id="icon-info" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v5" />
+          <path d="M12 8h.01" />
+        </symbol>
+        <symbol id="icon-filter" viewBox="0 0 24 24">
+          <path d="M22 3H2l8 9.46V19l4 2v-8.54Z" />
+        </symbol>
+        <symbol id="icon-clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </symbol>
+        <symbol id="icon-calendar" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="18" rx="2.5" />
+          <path d="M16 2v4" /><path d="M8 2v4" /><path d="M3 10h18" />
+        </symbol>
+        <symbol id="icon-globe" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18" />
+          <path d="M12 3a14.5 14.5 0 0 1 0 18 14.5 14.5 0 0 1 0-18Z" />
+        </symbol>
+        <symbol id="icon-monitor" viewBox="0 0 24 24">
+          <rect x="2" y="3" width="20" height="14" rx="2.5" />
+          <path d="M8 21h8" /><path d="M12 17v4" />
+        </symbol>
+        <symbol id="icon-smartphone" viewBox="0 0 24 24">
+          <rect x="6" y="2" width="12" height="20" rx="2.5" />
+          <path d="M11 18h2" />
+        </symbol>
+        <symbol id="icon-tablet" viewBox="0 0 24 24">
+          <rect x="4" y="2" width="16" height="20" rx="2.5" />
+          <path d="M11 18h2" />
+        </symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24">
+          <rect x="2" y="4" width="20" height="16" rx="2.5" />
+          <path d="m22 7-9.1 5.7a2 2 0 0 1-1.8 0L2 7" />
+        </symbol>
+        <symbol id="icon-shield" viewBox="0 0 24 24">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+          <path d="m9 12 2 2 4-4" />
+        </symbol>
+        <symbol id="icon-zap" viewBox="0 0 24 24">
+          <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" />
+        </symbol>
+        <symbol id="icon-sparkles" viewBox="0 0 24 24">
+          <path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" />
+          <path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9Z" />
+        </symbol>
+        <symbol id="icon-trash" viewBox="0 0 24 24">
+          <path d="M3 6h18" />
+          <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" />
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+          <path d="M10 11v6" /><path d="M14 11v6" />
+        </symbol>
+        <symbol id="icon-link" viewBox="0 0 24 24">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+        </symbol>
+        <symbol id="icon-megaphone" viewBox="0 0 24 24">
+          <path d="m3 11 18-5v12L3 13v-2Z" />
+          <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" />
+        </symbol>
+        <symbol id="icon-coins" viewBox="0 0 24 24">
+          <circle cx="8" cy="8" r="6" />
+          <path d="M18.09 10.37A6 6 0 1 1 10.34 18" />
+          <path d="M7 6h1v4" />
+          <path d="m16.71 13.88.7.71-2.82 2.82" />
+        </symbol>
+        <symbol id="icon-layers" viewBox="0 0 24 24">
+          <path d="m12 2 10 5-10 5L2 7Z" />
+          <path d="m2 12 10 5 10-5" />
+          <path d="m2 17 10 5 10-5" />
+        </symbol>
+        <symbol id="icon-trend-up" viewBox="0 0 24 24">
+          <path d="m3 17 6-6 4 4 8-8" />
+          <path d="M14 7h7v7" />
+        </symbol>
+        <symbol id="icon-trend-down" viewBox="0 0 24 24">
+          <path d="m3 7 6 6 4-4 8 8" />
+          <path d="M21 10v7h-7" />
+        </symbol>
+        <symbol id="icon-inbox" viewBox="0 0 24 24">
+          <path d="M22 12h-6l-2 3h-4l-2-3H2" />
+          <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11Z" />
+        </symbol>
+        <symbol id="icon-command" viewBox="0 0 24 24">
+          <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
+        </symbol>
+        <symbol id="icon-keyboard" viewBox="0 0 24 24">
+          <rect x="2" y="5" width="20" height="14" rx="2.5" />
+          <path d="M6 9h.01" /><path d="M10 9h.01" /><path d="M14 9h.01" /><path d="M18 9h.01" />
+          <path d="M8 13h.01" /><path d="M12 13h.01" /><path d="M16 13h.01" />
+          <path d="M7 17h10" />
+        </symbol>
+        <symbol id="icon-palette" viewBox="0 0 24 24">
+          <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6Z" />
+          <circle cx="7.5" cy="11" r="1" />
+          <circle cx="10.5" cy="7" r="1" />
+          <circle cx="15.5" cy="8" r="1" />
+        </symbol>
+        <symbol id="icon-user" viewBox="0 0 24 24">
+          <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </symbol>
+        <symbol id="icon-building" viewBox="0 0 24 24">
+          <rect x="4" y="2" width="16" height="20" rx="2.5" />
+          <path d="M9 22v-4h6v4" />
+          <path d="M8 6h.01" /><path d="M12 6h.01" /><path d="M16 6h.01" />
+          <path d="M8 10h.01" /><path d="M12 10h.01" /><path d="M16 10h.01" />
+          <path d="M8 14h.01" /><path d="M12 14h.01" /><path d="M16 14h.01" />
+        </symbol>
+        <symbol id="icon-more" viewBox="0 0 24 24">
+          <circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="app-shell" id="app">
+      <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+        <div class="sidebar__brand">
+          <a class="brand" href="#/overview" aria-label="Nexus Dashboard home">
+            <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+              <use href="#icon-logo"></use>
+            </svg>
+            <span class="brand__text">
+              <span class="brand__name">Nexus</span>
+              <span class="brand__tag">Dashboard</span>
+            </span>
+          </a>
+          <button type="button" class="icon-btn sidebar__close" id="sidebar-close" aria-label="Close navigation">
+            <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+          </button>
         </div>
-      </main>
+
+        <nav class="sidebar__nav" aria-label="Main navigation">
+          <p class="sidebar__label" id="nav-label-workspace">Workspace</p>
+          <ul class="nav-list" id="nav-list-workspace" aria-labelledby="nav-label-workspace"></ul>
+          <p class="sidebar__label" id="nav-label-manage">Manage</p>
+          <ul class="nav-list" id="nav-list-manage" aria-labelledby="nav-label-manage"></ul>
+        </nav>
+
+        <div class="sidebar__footer">
+          <div class="workspace-card" data-tooltip="Northstar Labs · Pro workspace">
+            <span class="workspace-card__mark" aria-hidden="true">NL</span>
+            <span class="workspace-card__meta">
+              <span class="workspace-card__name">Northstar Labs</span>
+              <span class="workspace-card__plan">Pro workspace</span>
+            </span>
+          </div>
+        </div>
+      </aside>
+
+      <div class="sidebar-scrim" id="sidebar-scrim" aria-hidden="true"></div>
+
+      <div class="app-main" id="app-main">
+        <header class="topbar" id="topbar">
+          <div class="topbar__start">
+            <button
+              type="button"
+              class="icon-btn topbar__menu"
+              id="sidebar-toggle"
+              aria-controls="sidebar"
+              aria-expanded="true"
+              aria-label="Collapse sidebar"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#icon-panel-left"></use></svg>
+            </button>
+            <div class="topbar__title">
+              <nav class="breadcrumbs" aria-label="Breadcrumb">
+                <ol class="breadcrumbs__list" id="breadcrumbs"></ol>
+              </nav>
+              <h1 class="topbar__heading" id="page-title">Overview</h1>
+            </div>
+          </div>
+          <div class="topbar__actions" id="topbar-actions"></div>
+        </header>
+
+        <main class="page" id="main-content" tabindex="-1">
+          <div class="page__inner" id="page-root"></div>
+          <footer class="app-footer">
+            <p>© 2026 Nexus Labs · Demo workspace with sample data</p>
+            <p class="app-footer__status">
+              <span class="status-dot" aria-hidden="true"></span>
+              All systems operational
+            </p>
+          </footer>
+        </main>
+      </div>
     </div>
+
+    <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+    <div class="rail-tooltip" id="rail-tooltip" role="tooltip" hidden></div>
 
     <noscript>
       <p class="noscript-note">
