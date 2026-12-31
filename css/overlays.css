@@ -1,0 +1,406 @@
+/* ==========================================================================
+   Nexus Dashboard — Overlays
+   Profile menu, modal dialogs, keyboard shortcuts and key caps.
+   ========================================================================== */
+
+/* ---- Profile trigger ---- */
+.profile {
+  position: relative;
+}
+
+.profile__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 42px;
+  padding: 3px 8px 3px 4px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.profile__trigger:hover {
+  background-color: var(--surface-hover);
+  color: var(--text);
+}
+
+.profile__trigger[aria-expanded="true"] {
+  background-color: var(--surface-active);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.profile__avatar {
+  width: 32px;
+  height: 32px;
+  font-size: var(--text-2xs);
+}
+
+.profile__meta {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  text-align: left;
+  line-height: 1.25;
+}
+
+.profile__name {
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.profile__role {
+  color: var(--text-muted);
+  font-size: var(--text-2xs);
+  white-space: nowrap;
+}
+
+.profile__chevron {
+  color: var(--text-muted);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.profile__trigger[aria-expanded="true"] .profile__chevron {
+  transform: rotate(180deg);
+}
+
+/* ---- Dropdown menu ---- */
+.menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: var(--z-popover);
+  width: min(292px, calc(100vw - 24px));
+  padding: 6px;
+  background-color: var(--surface-overlay);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  transform-origin: top right;
+  animation: menu-in var(--duration-fast) var(--ease-out) both;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.menu__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 12px;
+}
+
+.menu__avatar {
+  display: flex;
+  flex: none;
+}
+
+.menu__identity {
+  min-width: 0;
+}
+
+.menu__name {
+  overflow: hidden;
+  color: var(--text);
+  font-size: var(--text-base);
+  font-weight: 650;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menu__email {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menu__separator {
+  height: 1px;
+  margin: 4px 6px;
+  background-color: var(--border-subtle);
+}
+
+.menu__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 38px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-align: left;
+  transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.menu__item:hover {
+  background-color: var(--surface-hover);
+  color: var(--text);
+}
+
+.menu__item:focus-visible {
+  outline-offset: -2px;
+  background-color: var(--surface-hover);
+  color: var(--text);
+}
+
+.menu__icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  color: var(--text-muted);
+}
+
+.menu__icon .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.menu__item:hover .menu__icon,
+.menu__item:focus-visible .menu__icon {
+  color: var(--text-secondary);
+}
+
+.menu__item-label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.menu__hint {
+  flex: none;
+  min-width: 22px;
+  height: 22px;
+}
+
+.menu__item--danger {
+  color: var(--danger-text);
+}
+
+.menu__item--danger .menu__icon {
+  color: var(--danger-text);
+}
+
+.menu__item--danger:hover,
+.menu__item--danger:focus-visible {
+  background-color: var(--danger-soft);
+  color: var(--danger-text);
+}
+
+.menu__item--danger:hover .menu__icon,
+.menu__item--danger:focus-visible .menu__icon {
+  color: var(--danger-text);
+}
+
+/* ---- Key caps ---- */
+.kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  background-color: var(--surface-inset);
+  border: 1px solid var(--border);
+  border-bottom-color: var(--border-strong);
+  border-radius: var(--radius-xs);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ---- Dialogs ---- */
+.dialog {
+  width: min(480px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(760px, calc(100vh - 40px));
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--surface-overlay);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  color: var(--text);
+}
+
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: dialog-in var(--duration-base) var(--ease-out) both;
+}
+
+.dialog::backdrop {
+  background-color: var(--scrim);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.dialog[open]::backdrop {
+  animation: backdrop-in var(--duration-base) ease both;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.dialog__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: var(--space-5) var(--space-5) 0;
+}
+
+.dialog__heading {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 5px;
+  min-width: 0;
+}
+
+.dialog__title {
+  font-size: var(--text-lg);
+  font-weight: 660;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.dialog__description {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.dialog__close {
+  flex: none;
+  margin: -8px -8px 0 0;
+}
+
+.dialog__icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.dialog__icon[data-tone="danger"] {
+  background-color: var(--danger-soft);
+  color: var(--danger-text);
+}
+
+.dialog__body {
+  padding: var(--space-4) var(--space-5);
+  overflow-y: auto;
+}
+
+.dialog__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px var(--space-5) var(--space-5);
+}
+
+.dialog__hint {
+  flex: 1 1 220px;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+}
+
+/* ---- Keyboard shortcuts sheet ---- */
+.shortcuts-dialog {
+  width: min(560px, calc(100vw - 32px));
+}
+
+.shortcut-groups {
+  display: grid;
+  gap: 20px;
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  overflow-y: auto;
+}
+
+.shortcut-group__title {
+  margin-bottom: 6px;
+  color: var(--text-muted);
+  font-size: var(--text-2xs);
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.shortcut-list {
+  margin: 0;
+}
+
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+}
+
+.shortcut-row + .shortcut-row {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.shortcut-row__label {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.shortcut-row__keys {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+}
+
+.shortcuts-dialog .dialog__footer {
+  border-top: 1px solid var(--border-subtle);
+  margin-top: auto;
+}

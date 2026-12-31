@@ -153,6 +153,21 @@
   .topbar__heading {
     font-size: 1.125rem;
   }
+
+  .profile__meta {
+    display: none;
+  }
+
+  .profile__trigger {
+    gap: 2px;
+    height: 40px;
+    padding: 4px 6px 4px 4px;
+  }
+
+  .profile__avatar {
+    width: 30px;
+    height: 30px;
+  }
 }
 
 /* ==========================================================================

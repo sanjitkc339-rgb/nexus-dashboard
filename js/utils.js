@@ -140,6 +140,14 @@ export function slugify(text) {
     .replace(/^-+|-+$/g, '');
 }
 
+/** True for text-entry elements where single-key shortcuts must stay out of the way. */
+export function isEditableTarget(target) {
+  return (
+    target instanceof Element &&
+    Boolean(target.closest('input, textarea, select, [contenteditable="true"], [contenteditable=""]'))
+  );
+}
+
 /** Lowercase, accent-folded text used for search matching. */
 export function normalizeText(value) {
   return String(value ?? '')

@@ -44,6 +44,7 @@
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/layout.css" />
     <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/overlays.css" />
     <link rel="stylesheet" href="css/table.css" />
     <link rel="stylesheet" href="css/charts.css" />
     <link rel="stylesheet" href="css/dashboard.css" />
@@ -386,6 +387,24 @@
             <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to light theme">
               <svg class="icon" aria-hidden="true"><use href="#icon-sun"></use></svg>
             </button>
+            <div class="profile" id="profile">
+              <button
+                type="button"
+                class="profile__trigger"
+                id="profile-trigger"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-controls="profile-menu"
+              >
+                <span class="avatar profile__avatar" id="profile-avatar" data-size="sm" data-tone="violet" aria-hidden="true">AM</span>
+                <span class="profile__meta" aria-hidden="true">
+                  <span class="profile__name" id="profile-name">Alex Morgan</span>
+                  <span class="profile__role" id="profile-role">Head of Growth</span>
+                </span>
+                <svg class="icon icon--xs profile__chevron" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+              </button>
+              <div class="menu" id="profile-menu" role="menu" aria-label="Account and workspace" hidden></div>
+            </div>
           </div>
         </header>
 

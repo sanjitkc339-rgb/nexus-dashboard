@@ -1,6 +1,8 @@
 import { createIcon } from './icons.js';
 import { initNavigation, registerPage } from './navigation.js';
 import { renderOverview } from './pages/overview.js';
+import { initProfileMenu } from './profile-menu.js';
+import { initShortcuts } from './shortcuts.js';
 import { initTheme, THEME_EVENT, toggleTheme } from './theme.js';
 
 function initHeaderThemeToggle() {
@@ -47,3 +49,5 @@ initHeaderThemeToggle();
 registerPage('overview', renderOverview);
 registerPage('not-found', renderNotFound);
 initNavigation();
+initShortcuts();
+initProfileMenu();
