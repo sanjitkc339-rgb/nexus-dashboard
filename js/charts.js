@@ -675,24 +675,39 @@ export function createBarChart(container, config) {
       );
     }
 
-    const labelEvery = Math.max(1, Math.ceil(46 / band));
+    // Thin x-axis labels so they never collide: estimate each label's width
+    // (11px Inter ≈ 6.4px per character), then always try to include the final bar.
+    const estimateLabelWidth = (item) => String(item.label ?? '').length * 6.4;
+    const widestLabel = Math.max(...data.map(estimateLabelWidth), 0);
+    const labelEvery = Math.max(1, Math.ceil((widestLabel + 6) / band));
+    let lastLabel = null;
     data.forEach((item, index) => {
-      if (index % labelEvery !== 0 && index !== count - 1) return;
-      // Avoid a collision between the last regular label and the final bar.
-      if (index === count - 1 && index % labelEvery !== 0 && index % labelEvery < labelEvery / 2) return;
       const isLast = index === count - 1;
+      const isRegular = index % labelEvery === 0;
+      if (!isRegular && !isLast) return;
+
+      const labelWidth = estimateLabelWidth(item);
+      const center = xAt(index);
+      if (isLast && !isRegular && lastLabel) {
+        const needed = lastLabel.width / 2 + labelWidth / 2 + 10;
+        if (center - lastLabel.center < needed) return;
+      }
+
+      // Keep labels centred under their bars, but never past the plot edges.
+      const x = clamp(center, padding.left + labelWidth / 2, width - padding.right - labelWidth / 2);
       svg.append(
         svgEl(
           'text',
           {
             class: 'chart__axis-label',
-            x: round(xAt(index) + (isLast ? 4 : 0)),
+            x: round(x),
             y: height - 8,
-            'text-anchor': isLast ? 'end' : 'middle',
+            'text-anchor': 'middle',
           },
           item.label,
         ),
       );
+      lastLabel = { center, width: labelWidth };
     });
 
     const bars = [];
