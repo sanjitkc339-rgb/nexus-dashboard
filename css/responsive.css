@@ -197,6 +197,26 @@
   }
 }
 
+/* ---- Very narrow phones: keep the page title from truncating ---- */
+@media (max-width: 359px) {
+  .topbar {
+    gap: 4px;
+    padding-inline: 8px;
+  }
+
+  .topbar__start {
+    gap: 4px;
+  }
+
+  .topbar__heading {
+    font-size: 1.0625rem;
+  }
+
+  .topbar__actions {
+    gap: 2px;
+  }
+}
+
 @media (max-width: 767px) {
   .search-trigger {
     justify-content: center;
@@ -273,7 +293,8 @@
    ========================================================================== */
 
 @media (max-width: 1180px) {
-  .analytics-kpi-grid {
+  .analytics-kpi-grid,
+  .customer-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -289,11 +310,22 @@
 }
 
 @media (max-width: 560px) {
-  .analytics-kpi-grid {
+  .analytics-kpi-grid,
+  .customer-stats {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .analytics-sessions__chart {
     height: 228px;
+  }
+
+  .customer-detail__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .customer-dialog {
+    max-height: calc(100dvh - 24px);
   }
 }

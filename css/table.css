@@ -279,6 +279,30 @@
   white-space: nowrap;
 }
 
+.cell-link {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cell-link .cell-entity__title {
+  transition: color var(--duration-fast) ease;
+}
+
+.cell-link:hover .cell-entity__title {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .cell-strong {
   color: var(--text);
   font-weight: 600;
