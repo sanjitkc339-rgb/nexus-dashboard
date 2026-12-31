@@ -349,7 +349,8 @@
    ========================================================================== */
 
 /* ---- Summary tiles ---- */
-.customer-stats {
+.customer-stats,
+.project-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-4);
@@ -964,6 +965,590 @@
   align-items: center;
   justify-content: space-between;
   gap: 4px 16px;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   Projects
+   ========================================================================== */
+
+/* ---- Tone palettes (shared by cards and the detail dialog) ---- */
+.project-tone {
+  --tone-bg: var(--tone-violet-bg);
+  --tone-fg: var(--tone-violet);
+}
+
+.project-tone[data-tone="blue"] {
+  --tone-bg: var(--tone-blue-bg);
+  --tone-fg: var(--tone-blue);
+}
+
+.project-tone[data-tone="teal"] {
+  --tone-bg: var(--tone-teal-bg);
+  --tone-fg: var(--tone-teal);
+}
+
+.project-tone[data-tone="amber"] {
+  --tone-bg: var(--tone-amber-bg);
+  --tone-fg: var(--tone-amber);
+}
+
+.project-tone[data-tone="rose"] {
+  --tone-bg: var(--tone-rose-bg);
+  --tone-fg: var(--tone-rose);
+}
+
+/* ---- Status filter ---- */
+.projects-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background-color: var(--surface);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 560;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.filter-chip:hover {
+  border-color: var(--border-strong);
+  background-color: var(--surface-hover);
+  color: var(--text);
+}
+
+.filter-chip[aria-pressed="true"] {
+  border-color: var(--accent-border);
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.filter-chip__count {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.filter-chip[aria-pressed="true"] .filter-chip__count {
+  color: inherit;
+  opacity: 0.72;
+}
+
+/* ---- Portfolio grid ---- */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: var(--space-4);
+}
+
+.projects-empty {
+  padding: var(--space-2);
+}
+
+/* ---- Project card ---- */
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: var(--card-padding);
+  scroll-margin-top: calc(var(--header-height) + 16px);
+  transition: border-color var(--duration-base) ease, box-shadow var(--duration-base) ease;
+}
+
+.project-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.project-card.is-highlighted {
+  border-color: var(--accent-border);
+  animation: section-pulse 1.8s var(--ease-out);
+}
+
+.project-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background-color: var(--tone-bg);
+  color: var(--tone-fg);
+}
+
+.project-icon .icon {
+  width: 19px;
+  height: 19px;
+}
+
+.project-icon[data-size="lg"] {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+}
+
+.project-icon[data-size="lg"] .icon {
+  width: 21px;
+  height: 21px;
+}
+
+.project-card__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.project-card__heading {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 3px;
+  min-width: 0;
+}
+
+.project-card__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+}
+
+.project-card__title-row .badge,
+.project-dialog__title-row .badge {
+  flex: none;
+}
+
+.project-card__name {
+  min-width: 0;
+  font-size: var(--text-md);
+  font-weight: 640;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+
+.project-card__name-btn {
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--duration-fast) ease;
+}
+
+.project-card__name-btn:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.project-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  line-height: 1.45;
+}
+
+.project-card__timeline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.project-card__desc {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* ---- Risk callout ---- */
+.risk-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: var(--radius-md);
+  background-color: var(--warning-soft);
+  color: var(--warning-text);
+  font-size: var(--text-xs);
+  font-weight: 550;
+  line-height: 1.5;
+}
+
+.risk-note__icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  margin-top: 1px;
+}
+
+.risk-note__icon .icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---- Progress ---- */
+.project-card__progress,
+.project-dialog__progress {
+  display: grid;
+  gap: 8px;
+}
+
+.project-card__progress-head,
+.project-dialog__progress-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 10px;
+}
+
+.project-card__progress-label,
+.project-dialog__progress-label {
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.project-card__progress-value,
+.project-dialog__progress-value {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.project-card__progress-value strong,
+.project-dialog__progress-value strong {
+  color: var(--text);
+  font-weight: 650;
+}
+
+/* ---- Milestones ---- */
+.project-card__milestones {
+  display: grid;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.project-card__milestones-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.project-card__milestones-title {
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.project-card__milestones-count {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.milestone-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.milestone {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 5px 0;
+}
+
+.milestone__mark {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 50%;
+  color: transparent;
+}
+
+.milestone__mark .icon {
+  width: 11px;
+  height: 11px;
+  stroke-width: 2.4;
+}
+
+.milestone[data-done="true"] .milestone__mark {
+  border-color: transparent;
+  background-color: var(--success-soft);
+  color: var(--success-text);
+}
+
+.milestone__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--text);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.milestone[data-done="true"] .milestone__title {
+  color: var(--text-secondary);
+}
+
+.milestone__date {
+  flex: none;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* ---- Card footer: team + details ---- */
+.project-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.project-card__team {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.project-card__team-label {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.team-stack {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.team-stack .avatar {
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.team-stack .avatar + .avatar,
+.team-stack__more {
+  margin-left: -6px;
+}
+
+.team-stack__more {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  height: 28px;
+  min-width: 28px;
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--surface-inset);
+  box-shadow: 0 0 0 2px var(--surface);
+  color: var(--text-muted);
+  font-size: var(--text-2xs);
+  font-weight: 650;
+  line-height: 1;
+}
+
+.project-card__details {
+  flex: none;
+  margin-right: -8px;
+}
+
+.project-card__details .icon {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.project-card__details:hover .icon {
+  transform: translateX(2px);
+}
+
+/* ---- Project detail dialog ---- */
+.project-dialog {
+  width: min(640px, calc(100vw - 32px));
+  max-height: min(820px, calc(100vh - 40px));
+}
+
+.project-dialog:focus-visible {
+  outline: none;
+}
+
+.project-dialog__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.project-dialog__body {
+  display: grid;
+  gap: 18px;
+  padding-top: 16px;
+}
+
+.project-dialog__desc {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.project-detail__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background-color: var(--border-subtle);
+}
+
+.project-detail__stat {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  min-width: 0;
+  padding: 12px 14px;
+  background-color: var(--surface-raised);
+}
+
+.project-detail__stat dt {
+  color: var(--text-muted);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+.project-detail__stat dd {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: 650;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-dialog__section {
+  display: grid;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.project-dialog__section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.project-dialog__section-title {
+  font-size: var(--text-sm);
+  font-weight: 650;
+  letter-spacing: -0.005em;
+}
+
+.project-dialog__section-count {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.project-dialog .milestone {
+  padding: 6px 0;
+}
+
+.project-team {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-team__member {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 8px 6px 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-raised);
+}
+
+.project-team__name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: 550;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-team__member .chip {
+  flex: none;
+  margin-left: auto;
+}
+
+.project-dialog__more {
   color: var(--text-muted);
   font-size: var(--text-xs);
   line-height: 1.5;

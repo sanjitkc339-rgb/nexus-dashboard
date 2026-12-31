@@ -294,7 +294,8 @@
 
 @media (max-width: 1180px) {
   .analytics-kpi-grid,
-  .customer-stats {
+  .customer-stats,
+  .project-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -311,7 +312,8 @@
 
 @media (max-width: 560px) {
   .analytics-kpi-grid,
-  .customer-stats {
+  .customer-stats,
+  .project-stats {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -398,5 +400,25 @@
   .report-table th,
   .report-table td {
     padding: 9px 12px;
+  }
+}
+
+/* ==========================================================================
+   Projects page
+   ========================================================================== */
+
+@media (max-width: 767px) {
+  .project-dialog {
+    max-height: calc(100dvh - 24px);
+  }
+}
+
+@media (max-width: 559px) {
+  .project-detail__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-team {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
