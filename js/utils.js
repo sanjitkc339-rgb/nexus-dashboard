@@ -1,5 +1,10 @@
 import { createIcon } from './icons.js';
 
+const IS_MAC = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
+
+/** Label for the primary modifier key on this platform. */
+export const MOD_KEY = IS_MAC ? '⌘' : 'Ctrl';
+
 const numberFormatter = new Intl.NumberFormat('en-US');
 const currencyFormatters = new Map();
 

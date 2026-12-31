@@ -168,6 +168,33 @@
     width: 30px;
     height: 30px;
   }
+
+  .dialog.search-dialog {
+    margin-top: 12px;
+    max-height: calc(100dvh - 24px);
+  }
+
+  .search-dialog__esc,
+  .search-dialog__hint--end {
+    display: none;
+  }
+
+  .search-option__badge {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .search-trigger {
+    justify-content: center;
+    width: 38px;
+    padding: 0;
+  }
+
+  .search-trigger__text,
+  .search-trigger__kbd {
+    display: none;
+  }
 }
 
 /* ==========================================================================

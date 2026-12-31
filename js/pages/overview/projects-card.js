@@ -61,7 +61,12 @@ export function createProjectsCard() {
 
   const card = h(
     'article',
-    { class: 'panel dash-card projects-card', id: 'projects', 'aria-labelledby': 'projects-title' },
+    {
+      class: 'panel dash-card projects-card',
+      id: 'projects',
+      'data-section': 'projects',
+      'aria-labelledby': 'projects-title',
+    },
     h(
       'div',
       { class: 'dash-card__head' },

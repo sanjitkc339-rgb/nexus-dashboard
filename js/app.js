@@ -2,6 +2,7 @@ import { createIcon } from './icons.js';
 import { initNavigation, registerPage } from './navigation.js';
 import { renderOverview } from './pages/overview.js';
 import { initProfileMenu } from './profile-menu.js';
+import { initSearch } from './search.js';
 import { initShortcuts } from './shortcuts.js';
 import { initTheme, THEME_EVENT, toggleTheme } from './theme.js';
 
@@ -49,5 +50,6 @@ initHeaderThemeToggle();
 registerPage('overview', renderOverview);
 registerPage('not-found', renderNotFound);
 initNavigation();
+initSearch();
 initShortcuts();
 initProfileMenu();

@@ -43,7 +43,12 @@ export function createRevenueCard() {
 
   const card = h(
     'article',
-    { class: 'panel dash-card revenue-card', id: 'revenue', 'aria-labelledby': 'revenue-title' },
+    {
+      class: 'panel dash-card revenue-card',
+      id: 'revenue',
+      'data-section': 'revenue',
+      'aria-labelledby': 'revenue-title',
+    },
     h(
       'div',
       { class: 'dash-card__head' },

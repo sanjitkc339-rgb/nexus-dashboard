@@ -40,6 +40,7 @@ export function createDataTable({
   searchPlaceholder = 'Search…',
   searchKeys = [],
   searchText = null,
+  initialQuery = '',
   filters = [],
   initialSort = null,
   labels = { one: 'result', other: 'results' },
@@ -61,7 +62,7 @@ export function createDataTable({
 
   const state = {
     rows: [...rows],
-    query: '',
+    query: String(initialQuery ?? ''),
     filters: Object.fromEntries(filters.map((filter) => [filter.key, filter.options[0]?.value ?? ''])),
     sort: initialSort?.key
       ? { key: initialSort.key, direction: initialSort.direction === 'desc' ? 'desc' : 'asc' }
@@ -75,6 +76,7 @@ export function createDataTable({
     type: 'text',
     class: 'search-field__input',
     id: id ? `${id}-search` : null,
+    value: state.query || null,
     placeholder: searchPlaceholder,
     'aria-label': searchPlaceholder.replace(/…$/, ''),
     autocomplete: 'off',
@@ -479,6 +481,7 @@ export function createDataTable({
     });
   }
 
+  syncSearchControls();
   render();
 
   return {

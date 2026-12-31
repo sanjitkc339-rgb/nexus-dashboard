@@ -68,7 +68,7 @@ function exportOverviewSnapshot() {
   showToast(`Snapshot exported as ${filename}`);
 }
 
-export function renderOverview({ root }) {
+export function renderOverview({ root, query }) {
   const exportButton = h(
     'button',
     { type: 'button', class: 'btn btn--secondary', onclick: exportOverviewSnapshot },
@@ -84,7 +84,7 @@ export function renderOverview({ root }) {
 
   const revenue = createRevenueCard();
   const traffic = createTrafficCard();
-  const transactionsCard = createTransactionsCard();
+  const transactionsCard = createTransactionsCard({ initialQuery: query?.q ?? '' });
   const projectsCard = createProjectsCard();
   const activityCard = createActivityCard();
   const customersCard = createCustomersCard();

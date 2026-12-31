@@ -1,18 +1,25 @@
 import { createIcon } from './icons.js';
 import { toggleSidebar } from './navigation.js';
+import { openSearch } from './search.js';
 import { toggleTheme } from './theme.js';
-import { h, isEditableTarget } from './utils.js';
-
-export const IS_MAC = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
-export const MOD_KEY = IS_MAC ? '⌘' : 'Ctrl';
+import { h, isEditableTarget, MOD_KEY } from './utils.js';
 
 const SHORTCUT_GROUPS = [
   {
     id: 'general',
     title: 'General',
     items: [
+      { label: 'Open search', keys: [MOD_KEY, 'K'] },
       { label: 'Show keyboard shortcuts', keys: ['?'] },
       { label: 'Close a dialog, menu or panel', keys: ['Esc'] },
+    ],
+  },
+  {
+    id: 'search',
+    title: 'Search',
+    items: [
+      { label: 'Move between results', keys: ['↑', '↓'] },
+      { label: 'Open the highlighted result', keys: ['Enter'] },
     ],
   },
   {
@@ -120,6 +127,13 @@ export function openShortcutsDialog() {
 
 function handleKeydown(event) {
   if (event.defaultPrevented || event.repeat) return;
+
+  if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'k') {
+    event.preventDefault();
+    openSearch();
+    return;
+  }
+
   if (event.ctrlKey || event.metaKey || event.altKey) return;
   if (isEditableTarget(event.target)) return;
   if (dialog?.open || document.querySelector('dialog[open]')) return;

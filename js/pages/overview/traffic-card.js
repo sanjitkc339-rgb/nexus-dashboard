@@ -8,7 +8,12 @@ export function createTrafficCard() {
 
   const card = h(
     'article',
-    { class: 'panel dash-card traffic-card', id: 'traffic', 'aria-labelledby': 'traffic-title' },
+    {
+      class: 'panel dash-card traffic-card',
+      id: 'traffic',
+      'data-section': 'traffic',
+      'aria-labelledby': 'traffic-title',
+    },
     h(
       'div',
       { class: 'dash-card__head' },

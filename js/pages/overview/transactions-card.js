@@ -63,7 +63,7 @@ const COLUMNS = [
   },
 ];
 
-export function createTransactionsCard() {
+export function createTransactionsCard({ initialQuery = '' } = {}) {
   let table;
 
   function exportTransactions() {
@@ -107,6 +107,7 @@ export function createTransactionsCard() {
     pageSize: 6,
     pageSizeOptions: [6, 10, 15],
     searchPlaceholder: 'Search transactions…',
+    initialQuery,
     searchText: (row) =>
       [
         row.id,
@@ -145,6 +146,7 @@ export function createTransactionsCard() {
     {
       class: 'panel dash-card transactions-card overview-grid__wide',
       id: 'transactions',
+      'data-section': 'transactions',
       'aria-labelledby': 'transactions-title',
     },
     h(

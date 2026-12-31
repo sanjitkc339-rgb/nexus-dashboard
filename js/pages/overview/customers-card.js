@@ -72,6 +72,7 @@ export function createCustomersCard() {
     {
       class: 'panel dash-card customers-card overview-grid__wide',
       id: 'customers',
+      'data-section': 'customers',
       'aria-labelledby': 'customers-title',
     },
     h(

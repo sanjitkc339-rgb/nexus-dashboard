@@ -5,7 +5,12 @@ import { h } from '../../utils.js';
 export function createActivityCard() {
   const card = h(
     'article',
-    { class: 'panel dash-card activity-card', id: 'activity', 'aria-labelledby': 'activity-title' },
+    {
+      class: 'panel dash-card activity-card',
+      id: 'activity',
+      'data-section': 'activity',
+      'aria-labelledby': 'activity-title',
+    },
     h(
       'div',
       { class: 'dash-card__head' },
