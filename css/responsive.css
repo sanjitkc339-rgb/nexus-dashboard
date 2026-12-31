@@ -267,3 +267,33 @@
     padding: 0 8px;
   }
 }
+
+/* ==========================================================================
+   Analytics page
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+  .analytics-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .analytics-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .analytics-sessions__chart {
+    height: 248px;
+  }
+}
+
+@media (max-width: 560px) {
+  .analytics-kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .analytics-sessions__chart {
+    height: 228px;
+  }
+}

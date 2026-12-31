@@ -2,3 +2,344 @@
    Nexus Dashboard — Additional pages
    Analytics, customers, reports, projects and settings.
    ========================================================================== */
+
+/* ==========================================================================
+   Analytics
+   ========================================================================== */
+
+/* ---- Summary tiles ---- */
+.analytics-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.analytics-kpi {
+  --tone-bg: var(--accent-soft);
+  --tone-fg: var(--accent-text);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: var(--card-padding);
+  transition: border-color var(--duration-base) ease, box-shadow var(--duration-base) ease,
+    transform var(--duration-base) var(--ease-out);
+}
+
+.analytics-kpi:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.analytics-kpi[data-tone="sky"] {
+  --tone-bg: var(--info-soft);
+  --tone-fg: var(--info-text);
+}
+
+.analytics-kpi[data-tone="mint"] {
+  --tone-bg: var(--success-soft);
+  --tone-fg: var(--success-text);
+}
+
+.analytics-kpi[data-tone="amber"] {
+  --tone-bg: var(--warning-soft);
+  --tone-fg: var(--warning-text);
+}
+
+.analytics-kpi__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.analytics-kpi__icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background-color: var(--tone-bg);
+  color: var(--tone-fg);
+}
+
+.analytics-kpi__icon .icon {
+  width: 17px;
+  height: 17px;
+}
+
+.analytics-kpi__label {
+  min-width: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 550;
+  line-height: 1.35;
+}
+
+.analytics-kpi__value {
+  color: var(--text);
+  font-size: clamp(1.625rem, 1.45rem + 0.55vw, 1.9375rem);
+  font-weight: 680;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.analytics-kpi__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: auto;
+}
+
+.analytics-kpi__note {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+/* ---- Analytics layout ---- */
+.analytics-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+.analytics-grid__wide {
+  grid-column: 1 / -1;
+}
+
+.analytics-card {
+  scroll-margin-top: calc(var(--header-height) + 16px);
+  transition: border-color var(--duration-base) ease, box-shadow var(--duration-base) ease;
+}
+
+.analytics-card.is-highlighted {
+  border-color: var(--accent-border);
+  animation: section-pulse 1.8s var(--ease-out);
+}
+
+.analytics-sessions__chart {
+  flex: 1 1 auto;
+  height: 288px;
+  min-height: 220px;
+}
+
+.analytics-devices .donut {
+  flex: 1 1 auto;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: var(--space-3);
+}
+
+.analytics-devices .donut__visual {
+  width: 168px;
+  height: 168px;
+  margin: 4px auto 0;
+}
+
+.analytics-devices .donut-legend {
+  flex: none;
+  width: 100%;
+}
+
+.analytics-devices .donut-legend__item {
+  padding: 8px 8px;
+}
+
+/* ---- Conversion funnel ---- */
+.funnel {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.funnel__step {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.funnel__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.funnel__index {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background-color: var(--surface-inset);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+  color: var(--text-muted);
+  font-size: var(--text-2xs);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.funnel__name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.funnel__value {
+  flex: none;
+  margin-left: auto;
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.funnel__track {
+  height: 10px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background-color: var(--surface-inset);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+}
+
+.funnel__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--chart-1);
+  transition: width 600ms var(--ease-out);
+}
+
+.funnel__fill[data-color="1"] {
+  background-color: var(--chart-1);
+}
+
+.funnel__fill[data-color="2"] {
+  background-color: var(--chart-2);
+}
+
+.funnel__fill[data-color="3"] {
+  background-color: var(--chart-3);
+}
+
+.funnel__fill[data-color="4"] {
+  background-color: var(--chart-4);
+}
+
+.funnel__fill[data-color="5"] {
+  background-color: var(--chart-5);
+}
+
+.funnel__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 12px;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+
+.funnel__drop {
+  color: var(--text-secondary);
+}
+
+/* ---- Geography ---- */
+.geo-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.geo-row {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.geo-row__head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.geo-row__rank {
+  flex: none;
+  width: 14px;
+  color: var(--text-muted);
+  font-size: var(--text-2xs);
+  font-weight: 650;
+}
+
+.geo-row__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.geo-row__sessions {
+  flex: none;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.geo-row__share {
+  flex: none;
+  width: 46px;
+  color: var(--text);
+  font-size: var(--text-xs);
+  font-weight: 650;
+  text-align: right;
+}
+
+.geo-row__track {
+  height: 6px;
+  margin-left: 22px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background-color: var(--surface-inset);
+}
+
+.geo-row__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--accent);
+  opacity: 0.62;
+  transition: width 600ms var(--ease-out);
+}
+
+.geo-row:first-child .geo-row__fill {
+  opacity: 1;
+}
+
+.analytics-pages .dash-card__head {
+  padding-inline: 0;
+}

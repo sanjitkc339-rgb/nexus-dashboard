@@ -1,6 +1,7 @@
 import { createIcon } from './icons.js';
 import { initNavigation, registerPage } from './navigation.js';
 import { initNotifications } from './notifications.js';
+import { renderAnalytics } from './pages/analytics.js';
 import { renderOverview } from './pages/overview.js';
 import { initProfileMenu } from './profile-menu.js';
 import { initSearch } from './search.js';
@@ -49,6 +50,7 @@ function renderNotFound({ root }) {
 initTheme();
 initHeaderThemeToggle();
 registerPage('overview', renderOverview);
+registerPage('analytics', renderAnalytics);
 registerPage('not-found', renderNotFound);
 initNavigation();
 initSearch();
