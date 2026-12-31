@@ -146,6 +146,11 @@
     display: none;
   }
 
+  .topbar {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+
   .topbar__start {
     gap: 6px;
   }
@@ -154,14 +159,22 @@
     font-size: 1.125rem;
   }
 
+  .topbar__actions {
+    gap: 4px;
+  }
+
   .profile__meta {
     display: none;
   }
 
   .profile__trigger {
-    gap: 2px;
+    gap: 0;
     height: 40px;
-    padding: 4px 6px 4px 4px;
+    padding: 4px;
+  }
+
+  .profile__chevron {
+    display: none;
   }
 
   .profile__avatar {
@@ -194,6 +207,17 @@
   .search-trigger__text,
   .search-trigger__kbd {
     display: none;
+  }
+
+  /* Anchor the panel to the sticky topbar so it spans the full viewport width. */
+  .notif-panel {
+    position: fixed;
+    top: calc(var(--header-height) + 6px);
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-height: calc(100dvh - var(--header-height) - 20px);
+    transform-origin: top center;
   }
 }
 

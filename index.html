@@ -398,6 +398,29 @@
             <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to light theme">
               <svg class="icon" aria-hidden="true"><use href="#icon-sun"></use></svg>
             </button>
+            <div class="notif" id="notifications">
+              <button
+                type="button"
+                class="icon-btn notif__trigger"
+                id="notifications-trigger"
+                aria-label="Notifications"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="notifications-panel"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#icon-bell"></use></svg>
+                <span class="notif__badge" id="notifications-badge" hidden></span>
+              </button>
+              <section
+                class="notif-panel"
+                id="notifications-panel"
+                role="dialog"
+                aria-modal="false"
+                aria-labelledby="notif-panel-title"
+                tabindex="-1"
+                hidden
+              ></section>
+            </div>
             <div class="profile" id="profile">
               <button
                 type="button"

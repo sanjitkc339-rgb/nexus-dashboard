@@ -1,5 +1,6 @@
 import { createIcon } from './icons.js';
 import { initNavigation, registerPage } from './navigation.js';
+import { initNotifications } from './notifications.js';
 import { renderOverview } from './pages/overview.js';
 import { initProfileMenu } from './profile-menu.js';
 import { initSearch } from './search.js';
@@ -52,4 +53,5 @@ registerPage('not-found', renderNotFound);
 initNavigation();
 initSearch();
 initShortcuts();
+initNotifications();
 initProfileMenu();
