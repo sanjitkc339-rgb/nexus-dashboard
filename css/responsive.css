@@ -329,3 +329,74 @@
     max-height: calc(100dvh - 24px);
   }
 }
+
+/* ==========================================================================
+   Reports page
+   ========================================================================== */
+
+@media (max-width: 1023px) {
+  .reports-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reports-nav {
+    position: static;
+    padding: 8px;
+  }
+
+  .reports-nav__head {
+    display: none;
+  }
+
+  .reports-nav__list {
+    display: flex;
+    gap: 6px;
+    padding: 2px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+
+  .reports-nav__list > li {
+    flex: none;
+  }
+
+  .reports-nav__item {
+    gap: 8px;
+    padding: 5px 12px 5px 6px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    background-color: var(--surface);
+  }
+
+  .reports-nav__item[aria-current="page"] {
+    border-color: var(--accent-border);
+  }
+
+  .reports-nav__icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+  }
+
+  .reports-nav__window {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .reports-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 559px) {
+  .report-table__scroll {
+    max-height: 420px;
+  }
+
+  .report-table th,
+  .report-table td {
+    padding: 9px 12px;
+  }
+}
