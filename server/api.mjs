@@ -1,4 +1,5 @@
 import * as dataset from '../js/data.js';
+import { generateInsight } from './ai.mjs';
 import { validateReadNotifications, validateSettings } from './validate.mjs';
 
 const META_KEYS = new Set(['WORKSPACE', 'DATA_AS_OF', 'SNAPSHOT_TIME']);
@@ -134,6 +135,17 @@ export function createApi({ config, store, startedAt = Date.now() }) {
           },
           data: BOOTSTRAP_DATA,
         });
+      },
+    },
+    {
+      method: 'POST',
+      path: '/api/insights',
+      handler: async (req, res) => {
+        guardWrite(req);
+        // The briefing is computed from the server's own dataset, so no body is needed.
+        req.resume();
+        const insight = await generateInsight(config);
+        sendJson(res, 200, { insight });
       },
     },
     {

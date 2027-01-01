@@ -2,6 +2,7 @@ export const API_EVENT = 'nexus:apichange';
 
 const HEALTH_TIMEOUT_MS = 2500;
 const REQUEST_TIMEOUT_MS = 5000;
+const INSIGHTS_TIMEOUT_MS = 12000;
 
 let info = { checked: false, available: false, aiConfigured: false, version: null };
 
@@ -115,4 +116,13 @@ export async function putServerNotifications(read) {
 
 export async function deleteServerState() {
   return request('api/state', { method: 'DELETE' });
+}
+
+/** Asks the backend for a workspace briefing (AI-written when configured, rules otherwise). */
+export async function fetchInsights() {
+  const payload = await request('api/insights', { method: 'POST', timeout: INSIGHTS_TIMEOUT_MS });
+  if (!payload?.insight || typeof payload.insight !== 'object') {
+    throw new ApiError('The server returned an empty briefing.', { code: 'bad_response' });
+  }
+  return payload.insight;
 }

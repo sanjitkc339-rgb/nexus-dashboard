@@ -12,6 +12,7 @@ import {
 } from '../utils.js';
 import { createActivityCard } from './overview/activity-card.js';
 import { createCustomersCard } from './overview/customers-card.js';
+import { createInsightsCard } from './overview/insights-card.js';
 import { createProjectsCard } from './overview/projects-card.js';
 import { createRevenueCard } from './overview/revenue-card.js';
 import { createTrafficCard } from './overview/traffic-card.js';
@@ -82,6 +83,7 @@ export function renderOverview({ root, query }) {
     ...overviewMetrics.map(createMetricCard),
   );
 
+  const insightsCard = createInsightsCard();
   const revenue = createRevenueCard();
   const traffic = createTrafficCard();
   const transactionsCard = createTransactionsCard({ initialQuery: query?.q ?? '' });
@@ -107,10 +109,12 @@ export function renderOverview({ root, query }) {
       actions: [exportButton],
     }),
     metrics,
+    insightsCard.element,
     grid,
   );
 
   return () => {
+    insightsCard.destroy();
     revenue.destroy();
     transactionsCard.destroy();
   };

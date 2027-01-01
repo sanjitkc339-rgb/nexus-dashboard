@@ -50,6 +50,7 @@ Everything runs in the browser. The sample data lives in `js/data.js`, and anyth
 - A recent transactions table with search, sortable columns, pagination and CSV export of the rows you're looking at.
 - Project progress, an activity feed and summaries of key customer accounts, each linking through to the relevant place in the workspace.
 - "Export snapshot" turns the four headline metrics into a CSV.
+- A **workspace briefing** card turns the same data into a plain-language summary with four highlights (revenue, conversion, channels, delivery) and a refresh button. It works out of the box with built-in rules; when the backend has an optional AI key configured, the server can write the briefing instead. Without a backend, the card computes the rule-based version in the browser.
 
 ### Analytics
 
@@ -183,6 +184,7 @@ Opening `index.html` directly from disk won't work, because browsers block ES mo
 | `PUT` | `/api/state/settings` | Validates and saves profile, appearance and notification settings |
 | `PUT` | `/api/state/notifications` | Saves the ids of notifications marked as read |
 | `DELETE` | `/api/state` | Clears saved workspace state (used by "Reset workspace data") |
+| `POST` | `/api/insights` | Returns a 30-day workspace briefing — AI-written when `LLM_API_KEY` is set on the server, rule-based otherwise (including automatic fallback if the AI call fails) |
 
 Static files are served from `index.html`, `assets/`, `css/`, `js/` and `docs/` only. Server code, dotfiles and `.env` always return `404`.
 
