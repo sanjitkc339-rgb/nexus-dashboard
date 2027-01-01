@@ -96,10 +96,6 @@ export function navigate(target, { replace = false } = {}) {
   }
 }
 
-export function getCurrentRoute() {
-  return currentRoute;
-}
-
 function parseHash() {
   const clean = window.location.hash.replace(/^#\/?/, '');
   const [rawPath, rawQuery = ''] = clean.split('?');
@@ -141,7 +137,8 @@ function renderRoute({ initial = false } = {}) {
       const cleanup = renderer({ root: view, route: meta, query, path });
       if (typeof cleanup === 'function') activeCleanup = cleanup;
     } else {
-      renderFallback(view, meta);
+      console.error(`No renderer registered for the "${pageId}" view.`);
+      renderRouteError(view);
     }
   } catch (error) {
     console.error(`Failed to render the "${pageId}" view:`, error);
@@ -239,31 +236,6 @@ function updateHeader(meta) {
   currentItem.textContent = title;
 
   elements.breadcrumbs.replaceChildren(sectionItem, separator, currentItem);
-}
-
-function renderFallback(view, meta) {
-  const card = document.createElement('section');
-  card.className = 'panel fallback-card';
-
-  const icon = createIcon(meta ? meta.icon : 'info', 'icon icon--lg');
-  const heading = document.createElement('h2');
-  heading.textContent = meta ? `${meta.title} is on its way` : 'Page not found';
-  const copy = document.createElement('p');
-  copy.textContent = meta
-    ? 'This part of the workspace is still being wired up.'
-    : 'The page you are looking for does not exist in this workspace.';
-
-  card.append(icon, heading, copy);
-
-  if (!meta) {
-    const link = document.createElement('a');
-    link.className = 'btn btn--secondary';
-    link.href = buildHash('overview');
-    link.textContent = 'Back to overview';
-    card.append(link);
-  }
-
-  view.append(card);
 }
 
 function renderRouteError(view) {

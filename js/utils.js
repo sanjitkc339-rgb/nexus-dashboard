@@ -136,15 +136,6 @@ export function getInitials(name) {
   return (letters || '?').toUpperCase();
 }
 
-export function slugify(text) {
-  return String(text)
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-}
-
 /** True for text-entry elements where single-key shortcuts must stay out of the way. */
 export function isEditableTarget(target) {
   return (

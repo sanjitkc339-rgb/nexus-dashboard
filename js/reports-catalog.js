@@ -339,8 +339,6 @@ export const REPORTS = [
   },
 ];
 
-export const REPORT_IDS = REPORTS.map((report) => report.id);
-
 export function getReport(id) {
   return REPORTS.find((report) => report.id === id) ?? REPORTS[0];
 }

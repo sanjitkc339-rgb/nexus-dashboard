@@ -13,10 +13,6 @@ export const ACCENTS = [
 
 const ACCENT_IDS = ACCENTS.map((accent) => accent.id);
 
-function clone(value) {
-  return JSON.parse(JSON.stringify(value));
-}
-
 /**
  * Applies the visual preferences (accent ramp and reduced motion) to the
  * document root. Unknown values fall back to the defaults so hand-edited
@@ -67,15 +63,6 @@ export function saveSettings(next) {
   applyAppearance(normalized);
   document.dispatchEvent(new CustomEvent(SETTINGS_EVENT, { detail: { settings: normalized } }));
   return normalized;
-}
-
-export function updateSettings(patch) {
-  const current = getSettings();
-  const merged = clone(current);
-  Object.entries(patch).forEach(([section, values]) => {
-    merged[section] = { ...current[section], ...values };
-  });
-  return saveSettings(merged);
 }
 
 export function resetSettings() {

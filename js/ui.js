@@ -84,25 +84,6 @@ export function createPageIntro({ description, actions = [] }) {
   );
 }
 
-export function createSectionHeader({ title, subtitle = '', actions = [], level = 2, id }) {
-  const headingLevel = clamp(Number(level) || 2, 2, 4);
-  const actionList = actions.filter(Boolean);
-
-  return h(
-    'div',
-    { class: 'section-header' },
-    h(
-      'div',
-      { class: 'section-header__text' },
-      h(`h${headingLevel}`, { class: 'section-header__title', id }, title),
-      subtitle ? h('p', { class: 'section-header__subtitle' }, subtitle) : null,
-    ),
-    actionList.length
-      ? h('div', { class: 'section-header__actions' }, ...actionList)
-      : null,
-  );
-}
-
 export function createEmptyState({ icon = 'inbox', title, message, action = null }) {
   return h(
     'div',
