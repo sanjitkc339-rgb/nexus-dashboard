@@ -6,8 +6,10 @@ import { renderCustomers } from './pages/customers.js';
 import { renderOverview } from './pages/overview.js';
 import { renderProjects } from './pages/projects.js';
 import { renderReports } from './pages/reports.js';
+import { renderSettings } from './pages/settings.js';
 import { initProfileMenu } from './profile-menu.js';
 import { initSearch } from './search.js';
+import { applyAppearance } from './settings.js';
 import { initShortcuts } from './shortcuts.js';
 import { initTheme, THEME_EVENT, toggleTheme } from './theme.js';
 
@@ -51,12 +53,14 @@ function renderNotFound({ root }) {
 }
 
 initTheme();
+applyAppearance();
 initHeaderThemeToggle();
 registerPage('overview', renderOverview);
 registerPage('analytics', renderAnalytics);
 registerPage('customers', renderCustomers);
 registerPage('reports', renderReports);
 registerPage('projects', renderProjects);
+registerPage('settings', renderSettings);
 registerPage('not-found', renderNotFound);
 initNavigation();
 initSearch();

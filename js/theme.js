@@ -28,7 +28,7 @@ function apply({ persist = false } = {}) {
   if (persist) storage.set(THEME_KEY, preference);
 
   document.dispatchEvent(
-    new CustomEvent(THEME_EVENT, { detail: { preference, resolved } }),
+    new CustomEvent(THEME_EVENT, { detail: { preference, resolved, persisted: persist } }),
   );
 }
 

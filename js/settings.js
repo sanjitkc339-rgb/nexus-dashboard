@@ -4,8 +4,31 @@ import { storage } from './storage.js';
 export const SETTINGS_KEY = 'settings';
 export const SETTINGS_EVENT = 'nexus:settingschange';
 
+export const ACCENTS = [
+  { id: 'iris', label: 'Iris' },
+  { id: 'teal', label: 'Teal' },
+  { id: 'blue', label: 'Blue' },
+  { id: 'rose', label: 'Rose' },
+];
+
+const ACCENT_IDS = ACCENTS.map((accent) => accent.id);
+
 function clone(value) {
   return JSON.parse(JSON.stringify(value));
+}
+
+/**
+ * Applies the visual preferences (accent ramp and reduced motion) to the
+ * document root. Unknown values fall back to the defaults so hand-edited
+ * localStorage can never leave the UI in a broken state.
+ */
+export function applyAppearance(settings = getSettings()) {
+  const root = document.documentElement;
+  const appearance =
+    settings && typeof settings === 'object' && settings.appearance ? settings.appearance : {};
+  root.dataset.accent = ACCENT_IDS.includes(appearance.accent) ? appearance.accent : ACCENTS[0].id;
+  if (appearance.reduceMotion === true) root.dataset.motion = 'reduced';
+  else delete root.dataset.motion;
 }
 
 /**
@@ -41,6 +64,7 @@ export function getSettings() {
 export function saveSettings(next) {
   const normalized = normalizeSettings(next);
   storage.set(SETTINGS_KEY, normalized);
+  applyAppearance(normalized);
   document.dispatchEvent(new CustomEvent(SETTINGS_EVENT, { detail: { settings: normalized } }));
   return normalized;
 }

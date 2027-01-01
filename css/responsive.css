@@ -422,3 +422,183 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ==========================================================================
+   Settings page
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+  .accent-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1023px) {
+  .settings-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .settings-nav {
+    position: static;
+    gap: 0;
+    padding: 6px;
+  }
+
+  .settings-nav__label,
+  .settings-nav__note {
+    display: none;
+  }
+
+  .settings-nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .settings-nav__link {
+    width: auto;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: var(--radius-full);
+  }
+
+  .settings-nav__link[aria-current="location"] {
+    box-shadow: inset 0 0 0 1px var(--accent-border);
+  }
+}
+
+@media (max-width: 767px) {
+  .settings-section {
+    scroll-margin-top: calc(var(--header-height) + 12px);
+  }
+
+  .settings-savebar {
+    bottom: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 559px) {
+  .settings-section {
+    gap: 16px;
+  }
+
+  .settings-section__icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .profile-preview {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .profile-preview .avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .theme-options {
+    gap: 8px;
+  }
+
+  .theme-option {
+    gap: 6px;
+    padding: 6px;
+    border-radius: var(--radius-md);
+  }
+
+  .theme-preview {
+    height: 54px;
+  }
+
+  .theme-option__meta {
+    gap: 4px;
+    padding: 0 1px 1px;
+  }
+
+  .theme-option__label {
+    font-size: var(--text-xs);
+  }
+
+  .theme-option__check,
+  .accent-option__check {
+    width: 16px;
+    height: 16px;
+  }
+
+  .accent-option {
+    gap: 8px;
+    padding: 8px 9px;
+  }
+
+  .accent-option__swatch {
+    width: 26px;
+    height: 26px;
+  }
+
+  .setting-row {
+    gap: 10px;
+    padding: 11px 0;
+  }
+
+  .setting-row__icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .settings-savebar {
+    gap: 8px;
+    padding: 9px 10px 9px 12px;
+  }
+
+  .settings-reset {
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    padding: 14px var(--card-padding);
+  }
+
+  .settings-reset__text {
+    flex-basis: calc(100% - 52px);
+  }
+
+  .settings-reset__btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  .profile-preview__chip {
+    display: none;
+  }
+
+  .settings-savebar__btn {
+    gap: 5px;
+    padding: 0 9px;
+  }
+}
+
+@media (max-width: 359px) {
+  .theme-options {
+    gap: 6px;
+  }
+
+  .theme-option__check {
+    display: none;
+  }
+
+  .theme-option__meta {
+    justify-content: center;
+  }
+
+  .settings-savebar__btn .icon {
+    display: none;
+  }
+}

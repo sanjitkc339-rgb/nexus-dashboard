@@ -34,6 +34,11 @@
           var theme = read('theme', 'system');
           var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
           root.dataset.theme = theme === 'light' || theme === 'dark' ? theme : prefersDark ? 'dark' : 'light';
+          var settings = read('settings', null);
+          var appearance = settings && typeof settings === 'object' && settings.appearance ? settings.appearance : {};
+          var accents = ['iris', 'teal', 'blue', 'rose'];
+          root.dataset.accent = accents.indexOf(appearance.accent) >= 0 ? appearance.accent : 'iris';
+          if (appearance.reduceMotion === true) root.dataset.motion = 'reduced';
           if (read('sidebar-collapsed', false) === true) root.dataset.sidebar = 'collapsed';
         } catch (error) {
           /* Storage can be unavailable in hardened browsers; defaults still render. */
