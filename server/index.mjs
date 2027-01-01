@@ -8,10 +8,12 @@
 
 import { exec } from 'node:child_process';
 import { createServer } from 'node:http';
+import { relative } from 'node:path';
 import { createApi } from './api.mjs';
 import { getConfig, ROOT } from './config.mjs';
 import { loadEnv } from './env.mjs';
 import { serveStatic } from './static.mjs';
+import { createStore } from './store.mjs';
 
 loadEnv(ROOT);
 
@@ -24,7 +26,8 @@ function flagValue(name) {
 const config = getConfig({ port: flagValue('--port'), host: flagValue('--host') });
 const shouldOpen = args.includes('--open');
 const startedAt = Date.now();
-const api = createApi({ config, startedAt });
+const store = createStore(config.dataFile);
+const api = createApi({ config, store, startedAt });
 
 const server = createServer((req, res) => {
   let url;
@@ -64,7 +67,7 @@ server.on('listening', () => {
   const browserUrl = `http://localhost:${port}/`;
   console.log(`Nexus Dashboard is running at ${browserUrl}`);
   console.log(`  API health:  ${browserUrl}api/health`);
-  console.log(`  Dataset API: ${browserUrl}api/bootstrap`);
+  console.log(`  State file:  ${relative(ROOT, config.dataFile) || config.dataFile}`);
   console.log(`  Secrets:     ${config.ai.configured ? 'LLM_API_KEY loaded on the server' : 'no external API keys set'}`);
   console.log('Press Ctrl+C to stop.');
 

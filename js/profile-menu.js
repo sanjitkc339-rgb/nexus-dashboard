@@ -4,6 +4,7 @@ import { buildHash, navigate } from './navigation.js';
 import { getSettings, SETTINGS_EVENT } from './settings.js';
 import { openShortcutsDialog } from './shortcuts.js';
 import { storage } from './storage.js';
+import { clearRemoteState } from './sync.js';
 import { THEME_EVENT, toggleTheme } from './theme.js';
 import { createAvatar } from './ui.js';
 import { getInitials, h } from './utils.js';
@@ -61,13 +62,14 @@ async function resetWorkspace() {
   const confirmed = await confirmDialog({
     title: 'Reset workspace data?',
     message:
-      'This clears your saved preferences, theme, notifications and settings in this browser, then reloads Nexus Dashboard with the original demo data.',
+      'This clears your saved preferences, theme, notifications and settings, then reloads Nexus Dashboard with the original demo data.',
     confirmLabel: 'Reset and reload',
     icon: 'reset',
   });
   if (!confirmed) return;
 
   storage.clear();
+  await clearRemoteState();
   window.location.reload();
 }
 

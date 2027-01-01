@@ -35,7 +35,9 @@ function loadReadState() {
 function persistReadState() {
   storage.set(READ_NOTIFICATIONS_KEY, [...readIds]);
   document.dispatchEvent(
-    new CustomEvent(NOTIFICATIONS_EVENT, { detail: { unread: notifications.filter(isUnread).length } }),
+    new CustomEvent(NOTIFICATIONS_EVENT, {
+      detail: { unread: notifications.filter(isUnread).length, read: [...readIds] },
+    }),
   );
 }
 

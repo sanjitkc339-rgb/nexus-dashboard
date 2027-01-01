@@ -179,8 +179,14 @@ Opening `index.html` directly from disk won't work, because browsers block ES mo
 | --- | --- | --- |
 | `GET` | `/api/health` | Server status, version and whether an AI key is configured (never the key itself) |
 | `GET` | `/api/bootstrap` | Workspace metadata and the full demo dataset as JSON |
+| `GET` | `/api/state` | Saved workspace preferences and notification read receipts |
+| `PUT` | `/api/state/settings` | Validates and saves profile, appearance and notification settings |
+| `PUT` | `/api/state/notifications` | Saves the ids of notifications marked as read |
+| `DELETE` | `/api/state` | Clears saved workspace state (used by "Reset workspace data") |
 
 Static files are served from `index.html`, `assets/`, `css/`, `js/` and `docs/` only. Server code, dotfiles and `.env` always return `404`.
+
+When the backend is running, profile settings, accent/preferences and notification read state are also saved to `server/storage/workspace.json` (gitignored) so they carry across browsers. Writes are validated on the server, capped at 16 KB and rate limited. If the API is unreachable — for example on GitHub Pages — the frontend quietly falls back to `localStorage`.
 
 ## Routes
 
