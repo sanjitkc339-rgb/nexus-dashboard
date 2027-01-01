@@ -463,10 +463,42 @@
     <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
     <div class="rail-tooltip" id="rail-tooltip" role="tooltip" hidden></div>
 
+    <!-- Shown only when index.html is opened straight from disk, where browsers block ES modules and fonts. -->
+    <div class="file-notice" id="file-notice" hidden>
+      <section class="file-notice__card panel" aria-labelledby="file-notice-title">
+        <span class="file-notice__icon" aria-hidden="true">
+          <svg class="icon icon--lg"><use href="#icon-info"></use></svg>
+        </span>
+        <p class="file-notice__eyebrow">Nexus Dashboard</p>
+        <h2 class="file-notice__title" id="file-notice-title">Open this dashboard through a local server</h2>
+        <p class="file-notice__text">
+          Browsers block JavaScript modules and fonts when a page is opened directly from disk
+          (<code>file://</code>), so the dashboard can't load this way.
+        </p>
+        <ol class="file-notice__steps">
+          <li>
+            <strong>Windows:</strong> double-click <code>start.bat</code> in the project folder
+            (needs <a href="https://nodejs.org" target="_blank" rel="noopener noreferrer">Node.js</a>).
+          </li>
+          <li><strong>Any system:</strong> run <code>node server/index.mjs</code> in the project folder.</li>
+          <li>Keep that window open and visit <code>http://localhost:4173</code>.</li>
+        </ol>
+        <p class="file-notice__hint">
+          The Node server runs the API and serves the dashboard. Any static server also works for a
+          frontend-only preview.
+        </p>
+      </section>
+    </div>
+
     <noscript>
       <p class="noscript-note">
         Nexus Dashboard needs JavaScript to render charts, search and saved preferences.
       </p>
     </noscript>
+    <script>
+      if (window.location.protocol === 'file:') {
+        document.getElementById('file-notice').hidden = false;
+      }
+    </script>
   </body>
 </html>

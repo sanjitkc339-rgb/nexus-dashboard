@@ -105,6 +105,15 @@ Everything runs in the browser. The sample data lives in `js/data.js`, and anyth
 ```
 nexus-dashboard/
 ├── index.html                 # Shell, icon sprite, pre-paint theme boot
+├── server/                    # Zero-dependency Node.js backend
+│   ├── index.mjs              # Entry: static frontend + API on one port
+│   ├── api.mjs                # JSON API routes, error handling
+│   ├── static.mjs             # Public-file allowlist and static serving
+│   ├── config.mjs             # Environment config, optional AI settings
+│   └── env.mjs                # Tiny .env loader
+├── package.json               # Scripts only — no dependencies
+├── start.bat                  # Windows one-click local start
+├── .env.example               # Documented environment variables (no secrets)
 ├── assets/
 │   ├── fonts/                 # Inter variable font + license
 │   └── icons/                 # favicon and logo SVGs
@@ -151,16 +160,27 @@ nexus-dashboard/
 
 ## Run it locally
 
-There's nothing to build. Because the app uses ES modules, it needs to be served over HTTP rather than opened directly as a `file://` page:
+There's nothing to build. The project is a static frontend plus a small Node.js backend with no dependencies. The backend serves the frontend and the API from one process.
 
 ```bash
-# any static server works, for example
-npx serve .
-# or
-python -m http.server 4173
+npm start
+# or: node server/index.mjs
 ```
 
-Then open `http://localhost:4173`. I developed and tested it at that port, so the examples in this README use it too.
+Then open `http://localhost:4173`. On Windows you can also double-click `start.bat`, which starts the server and opens the browser for you. If port 4173 is busy, the server picks the next free port and prints the address.
+
+Copy `.env.example` to `.env` if you want to change the port or configure optional AI summaries. `.env` is gitignored and only read by the server at startup — nothing in it is ever sent to the browser.
+
+Opening `index.html` directly from disk won't work, because browsers block ES modules on `file://` pages. The page detects that and shows these instructions instead. The frontend can also be hosted on its own without the backend (GitHub Pages does this): it keeps working with browser storage and local summaries when no API is reachable.
+
+### API
+
+| Method | Endpoint | What it does |
+| --- | --- | --- |
+| `GET` | `/api/health` | Server status, version and whether an AI key is configured (never the key itself) |
+| `GET` | `/api/bootstrap` | Workspace metadata and the full demo dataset as JSON |
+
+Static files are served from `index.html`, `assets/`, `css/`, `js/` and `docs/` only. Server code, dotfiles and `.env` always return `404`.
 
 ## Routes
 

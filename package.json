@@ -1,0 +1,14 @@
+{
+  "name": "nexus-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SaaS analytics dashboard with a vanilla HTML, CSS and JavaScript frontend and a zero-dependency Node.js backend.",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.mjs",
+    "dev": "node server/index.mjs --open"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

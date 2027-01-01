@@ -16,8 +16,12 @@ temp/
 # Environment and secrets
 .env
 .env.*
+!.env.example
 *.pem
 *.key
+
+# Backend runtime state
+server/storage/
 
 # OS artifacts
 .DS_Store
