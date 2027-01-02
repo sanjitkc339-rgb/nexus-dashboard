@@ -470,7 +470,7 @@ export function renderCustomers({ root, query }) {
   root.append(
     createPageIntro({
       description:
-        'Keep track of every Northstar Labs account, from healthy long-term customers to trials that need a nudge.',
+        'Keep track of every Sanjit & Prasansa account, from healthy long-term customers to trials that need a nudge.',
       actions: [],
     }),
     createCustomerStats(),

@@ -492,7 +492,7 @@ export function renderAnalytics({ root }) {
   root.append(
     createPageIntro({
       description:
-        'Understand how visitors discover Northstar Labs, which devices they use and where they convert, all from the last 30 days of traffic.',
+        'Understand how visitors discover Sanjit & Prasansa, which devices they use and where they convert, all from the last 30 days of traffic.',
       actions: [exportButton],
     }),
     summary,

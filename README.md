@@ -8,7 +8,7 @@ A SaaS analytics dashboard built with plain HTML, CSS and JavaScript, plus a sma
 
 ## What this is
 
-Nexus is a fictional analytics workspace for a made-up company called Northstar Labs. It's the kind of place a product or growth team would live in all day: revenue and traffic on the overview, a deeper analytics page, a searchable customer directory, exportable reports, project tracking, and settings that actually do something.
+Nexus is a fictional analytics workspace for a made-up company called Sanjit & Prasansa. It's the kind of place a product or growth team would live in all day: revenue and traffic on the overview, a deeper analytics page, a searchable customer directory, exportable reports, project tracking, and settings that actually do something.
 
 I built it from scratch as a portfolio project to show what a modern dashboard feels like without reaching for a component library: a real design-token system, hand-drawn SVG charts, working keyboard navigation, form validation, and a layout that holds up from a 320px phone to a wide desktop.
 

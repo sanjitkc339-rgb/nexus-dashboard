@@ -19,15 +19,15 @@ export const DATA_AS_OF = new Date(Date.UTC(2026, 11, 29));
 export const SNAPSHOT_TIME = new Date(2026, 11, 29, 11, 0, 0);
 
 export const WORKSPACE = {
-  name: 'Northstar Labs',
-  initials: 'NL',
+  name: 'Sanjit & Prasansa',
+  initials: 'SP',
   plan: 'Pro workspace',
 };
 
 export const DEFAULT_SETTINGS = {
   profile: {
-    name: 'Alex Morgan',
-    email: 'alex.morgan@northstar.io',
+    name: 'Sanjit',
+    email: 'sanjit@sanjitandprasansa.io',
     role: 'Head of Growth',
     timezone: 'America/Los_Angeles',
   },
@@ -561,7 +561,7 @@ export const activityFeed = [
     icon: 'projects',
     tone: 'info',
     title: 'Customer Portal Redesign entered usability testing',
-    detail: 'Marcus Chen · 3 tasks completed',
+    detail: 'Sayaka · 3 tasks completed',
     time: '2 hours ago',
   },
   {
@@ -636,12 +636,12 @@ export const projects = [
     startDate: '2026-10-06',
     dueDate: '2027-01-24',
     tone: 'violet',
-    owner: { name: 'Elena Rossi', initials: 'ER', tone: 'violet' },
+    owner: { name: 'Prasanna', initials: 'PR', tone: 'violet' },
     team: [
-      { name: 'Elena Rossi', initials: 'ER', tone: 'violet' },
-      { name: 'Marcus Chen', initials: 'MC', tone: 'teal' },
-      { name: 'Ava Patel', initials: 'AP', tone: 'amber' },
-      { name: 'Tom Becker', initials: 'TB', tone: 'blue' },
+      { name: 'Prasanna', initials: 'PR', tone: 'violet' },
+      { name: 'Saurav', initials: 'SA', tone: 'blue' },
+      { name: 'Sayaka', initials: 'SY', tone: 'rose' },
+      { name: 'Diplaxmi', initials: 'DI', tone: 'teal' },
     ],
     teamCount: 6,
     milestones: [
@@ -663,11 +663,11 @@ export const projects = [
     startDate: '2026-11-02',
     dueDate: '2027-02-12',
     tone: 'blue',
-    owner: { name: 'Jordan Lee', initials: 'JL', tone: 'blue' },
+    owner: { name: 'Saurav', initials: 'SA', tone: 'blue' },
     team: [
-      { name: 'Jordan Lee', initials: 'JL', tone: 'blue' },
-      { name: 'Sana Qureshi', initials: 'SQ', tone: 'rose' },
-      { name: 'Diego Santos', initials: 'DS', tone: 'teal' },
+      { name: 'Saurav', initials: 'SA', tone: 'blue' },
+      { name: 'Sayaka', initials: 'SY', tone: 'rose' },
+      { name: 'Diplaxmi', initials: 'DI', tone: 'teal' },
     ],
     teamCount: 5,
     milestones: [
@@ -690,11 +690,11 @@ export const projects = [
     dueDate: '2027-01-30',
     tone: 'amber',
     riskNote: 'Tax service integration is running 6 days behind schedule.',
-    owner: { name: 'Priya Shah', initials: 'PS', tone: 'amber' },
+    owner: { name: 'Diplaxmi', initials: 'DI', tone: 'teal' },
     team: [
-      { name: 'Priya Shah', initials: 'PS', tone: 'amber' },
-      { name: 'Noah Williams', initials: 'NW', tone: 'violet' },
-      { name: 'Mei Tanaka', initials: 'MT', tone: 'teal' },
+      { name: 'Diplaxmi', initials: 'DI', tone: 'teal' },
+      { name: 'Prasanna', initials: 'PR', tone: 'violet' },
+      { name: 'Sayaka', initials: 'SY', tone: 'rose' },
     ],
     teamCount: 4,
     milestones: [
@@ -716,11 +716,11 @@ export const projects = [
     startDate: '2026-09-14',
     dueDate: '2027-01-09',
     tone: 'teal',
-    owner: { name: 'Marcus Chen', initials: 'MC', tone: 'teal' },
+    owner: { name: 'Sayaka', initials: 'SY', tone: 'rose' },
     team: [
-      { name: 'Marcus Chen', initials: 'MC', tone: 'teal' },
-      { name: 'Lena Fischer', initials: 'LF', tone: 'rose' },
-      { name: 'Omar Haddad', initials: 'OH', tone: 'blue' },
+      { name: 'Sayaka', initials: 'SY', tone: 'rose' },
+      { name: 'Prasanna', initials: 'PR', tone: 'violet' },
+      { name: 'Saurav', initials: 'SA', tone: 'blue' },
     ],
     teamCount: 4,
     milestones: [
@@ -742,10 +742,10 @@ export const projects = [
     startDate: '2026-08-03',
     dueDate: '2026-12-19',
     tone: 'rose',
-    owner: { name: 'Sofia Alvarez', initials: 'SA', tone: 'rose' },
+    owner: { name: 'Prasanna', initials: 'PR', tone: 'violet' },
     team: [
-      { name: 'Sofia Alvarez', initials: 'SA', tone: 'rose' },
-      { name: 'Ben Okafor', initials: 'BO', tone: 'blue' },
+      { name: 'Prasanna', initials: 'PR', tone: 'violet' },
+      { name: 'Diplaxmi', initials: 'DI', tone: 'teal' },
     ],
     teamCount: 3,
     milestones: [
@@ -767,10 +767,10 @@ export const projects = [
     startDate: '2026-12-01',
     dueDate: '2027-03-06',
     tone: 'violet',
-    owner: { name: 'Daniel Osei', initials: 'DO', tone: 'violet' },
+    owner: { name: 'Saurav', initials: 'SA', tone: 'blue' },
     team: [
-      { name: 'Daniel Osei', initials: 'DO', tone: 'violet' },
-      { name: 'Hana Kim', initials: 'HK', tone: 'amber' },
+      { name: 'Saurav', initials: 'SA', tone: 'blue' },
+      { name: 'Sayaka', initials: 'SY', tone: 'rose' },
     ],
     teamCount: 3,
     milestones: [

@@ -105,7 +105,7 @@ export function renderOverview({ root, query }) {
   root.append(
     createPageIntro({
       description:
-        'Track revenue, engagement and customer activity across Northstar Labs at a glance.',
+        'Track revenue, engagement and customer activity across Sanjit & Prasansa at a glance.',
       actions: [exportButton],
     }),
     metrics,

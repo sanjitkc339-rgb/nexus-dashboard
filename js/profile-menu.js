@@ -35,7 +35,7 @@ function createMenuItem({ icon, label, hint, danger = false, onSelect }) {
 
 function syncProfile() {
   const { profile } = getSettings();
-  const initials = getInitials(profile.name) || 'AM';
+  const initials = getInitials(profile.name) || 'S';
 
   refs.triggerAvatar.textContent = initials;
   refs.triggerName.textContent = profile.name;

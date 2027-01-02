@@ -20,7 +20,7 @@ const SECTION_COPY = {
     icon: 'user',
     tone: 'accent',
     title: 'Profile',
-    description: 'Your name, contact email and role. This is how you appear across Northstar Labs.',
+    description: 'Your name, contact email and role. This is how you appear across Sanjit & Prasansa.',
   },
   appearance: {
     icon: 'palette',
@@ -441,7 +441,7 @@ export function renderSettings({ root, query }) {
 
   function createPreview() {
     previewAvatar = createAvatar({
-      initials: getInitials(draft.profile.name) || 'AM',
+      initials: getInitials(draft.profile.name) || 'S',
       name: draft.profile.name,
       tone: 'violet',
       size: 'lg',
@@ -461,7 +461,7 @@ export function renderSettings({ root, query }) {
   function syncPreview() {
     if (!previewAvatar) return;
     const name = draft.profile.name.trim();
-    previewAvatar.textContent = getInitials(name) || 'AM';
+    previewAvatar.textContent = getInitials(name) || 'S';
     previewName.textContent = name || 'Your name';
     previewName.dataset.placeholder = String(!name);
     const role = ROLES.includes(draft.profile.role) ? draft.profile.role : DEFAULT_SETTINGS.profile.role;
